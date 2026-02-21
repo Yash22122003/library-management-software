@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Success</title>
+    <link rel="stylesheet" href="/style.css">
+    <style>
+        .success-container {
+            text-align: center;
+        }
+        .success-message {
+            background: #4caf50;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        .student-details {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: left;
+        }
+        .section {
+            margin-bottom: 20px;
+        }
+        .section h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        .detail {
+            margin: 8px 0;
+            font-size: 15px;
+        }
+        .back-btn {
+            margin-top: 20px;
+            display: inline-block;
+            padding: 12px 30px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container success-container" style="max-width: 800px;">
+        <div class="success-message">
+            <h1>✓ Registration Successful!</h1>
+        </div>
+        <div class="student-details">
+            <h2>Welcome, <%= student.firstName %> <%= student.lastName %>!</h2>
+            
+            <div class="section">
+                <h3>Personal Information</h3>
+                <div class="detail"><strong>Name:</strong> <%= student.firstName %> <%= student.lastName %></div>
+                <div class="detail"><strong>Email:</strong> <%= student.email %></div>
+                <div class="detail"><strong>Phone:</strong> <%= student.phone %></div>
+                <div class="detail"><strong>Date of Birth:</strong> <%= new Date(student.dateOfBirth).toLocaleDateString() %></div>
+                <div class="detail"><strong>Gender:</strong> <%= student.gender %></div>
+            </div>
+
+            <div class="section">
+                <h3>Academic Information</h3>
+                <div class="detail"><strong>Roll Number:</strong> <%= student.rollNumber %></div>
+                <div class="detail"><strong>Department:</strong> <%= student.department %></div>
+                <div class="detail"><strong>Course:</strong> <%= student.course %></div>
+                <div class="detail"><strong>Semester:</strong> <%= student.semester %></div>
+                <div class="detail"><strong>Year of Admission:</strong> <%= student.yearOfAdmission %></div>
+            </div>
+
+            <div class="section">
+                <h3>Address Information</h3>
+                <div class="detail"><strong>Address:</strong> <%= student.address %></div>
+                <div class="detail"><strong>City:</strong> <%= student.city %></div>
+                <div class="detail"><strong>State:</strong> <%= student.state %></div>
+                <div class="detail"><strong>Pincode:</strong> <%= student.pincode %></div>
+            </div>
+
+            <div class="section">
+                <h3>Guardian Information</h3>
+                <div class="detail"><strong>Guardian Name:</strong> <%= student.guardianName %></div>
+                <div class="detail"><strong>Guardian Phone:</strong> <%= student.guardianPhone %></div>
+            </div>
+
+            <div class="detail"><strong>Registration Date:</strong> <%= new Date(student.registrationDate).toLocaleString() %></div>
+        </div>
+        <a href="/" class="back-btn">Register Another Student</a>
+        <a href="/students" class="back-btn">View All Students</a>
+    </div>
+</body>
+</html>

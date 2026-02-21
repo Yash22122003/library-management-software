@@ -1,0 +1,13 @@
+# Environment variables (NEVER COMMIT!)
+.env
+.env.local
+.env.production
+
+# Dependencies
+node_modules/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store

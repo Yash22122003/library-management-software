@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Verify OTP</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container" style="max-width: 500px;">
+        <h1>Enter OTP</h1>
+        
+        <div style="background: #e3f2fd; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
+            <p>✉️ OTP sent to: <strong><%= email %></strong></p>
+            <p style="font-size: 13px; color: #666;">Check your email inbox or spam folder</p>
+        </div>
+        
+        <form action="/login/otp/verify" method="POST">
+            <input type="hidden" name="email" value="<%= email %>">
+            
+            <div class="form-group">
+                <label>Enter 6-Digit OTP:</label>
+                <input type="text" name="otp" pattern="[0-9]{6}" maxlength="6" required 
+                       style="font-size: 24px; letter-spacing: 5px; text-align: center;">
+            </div>
+            
+            <button type="submit">Verify OTP</button>
+            <a href="/login/otp/send?resend=true&email=<%= email %>" class="back-btn" style="background: #ff9800;">Resend OTP</a>
+        </form>
+    </div>
+</body>
+</html>

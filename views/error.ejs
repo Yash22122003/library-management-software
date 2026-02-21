@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Error</title>
+    <link rel="stylesheet" href="/style.css">
+    <style>
+        .error-container {
+            text-align: center;
+        }
+        .error-message {
+            background: #f44336;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+        }
+        .back-btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #667eea;
+            color: white;
+            font-weight: bold;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container error-container">
+        <div class="error-message">
+            <h1>❌ Registration Failed</h1>
+            <p><%= error %></p>
+        </div>
+        <a href="/" class="back-btn">Try Again</a>
+    </div>
+</body>
+</html>

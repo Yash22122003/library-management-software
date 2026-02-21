@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Fines - Payment</title>
+    <link rel="stylesheet" href="/style.css">
+    <style>
+        .fine-card {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+        }
+        .fine-card.paid {
+            background: #d4edda;
+            border-left-color: #28a745;
+        }
+        .pay-btn {
+            background: #28a745;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .total-fine {
+            background: #f44336;
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        /* Payment Status Colors */
+        .status-completed { 
+            color: green; 
+            font-weight: bold; 
+        }
+        .status-pending { 
+            color: orange; 
+            font-weight: bold; 
+        }
+        .status-failed { 
+            color: red; 
+            font-weight: bold; 
+        }
+    </style>
+</head>
+<body>
+    <div class="container" style="max-width: 1000px;">
+        <h1>💰 My Fines & Payments</h1>
+        
+        <% if (totalFines > 0) { %>
+            <div class="total-fine">
+                <h2>Total Pending Fine: ₹<%= totalFines %></h2>
+                <p>Please clear your fines to continue borrowing books</p>
+            </div>
+        <% } else { %>
+            <div class="fine-card paid">
+                <h3>✅ No Pending Fines</h3>
+                <p>You have no pending fines. Keep up the good work!</p>
+            </div>
+        <% } %>
+
+        <h3>📚 Books with Fines</h3>
+        <% if (loansWithFines.length === 0) { %>
+            <p>No fines to pay! 🎉</p>
+        <% } else { %>
+            <% loansWithFines.forEach(loan => { %>
+                <div class="fine-card">
+                    <h4><%= loan.book.title %></h4>
+                    <p><strong>Author:</strong> <%= loan.book.author %></p>
+                    <p><strong>Due Date:</strong> <%= new Date(loan.dueDate).toLocaleDateString() %></p>
+                    <p><strong>Return Date:</strong> <%= loan.returnDate ? new Date(loan.returnDate).toLocaleDateString() : 'Not returned' %></p>
+                    <p style="color: red; font-size: 18px;"><strong>Fine: ₹<%= loan.fine %></strong></p>
+                    
+                    <a href="/student/pay/<%= loan._id %>" class="pay-btn">
+                        📱 Pay via UPI QR Code
+                    </a>
+                </div>
+            <% }); %>
+        <% } %>
+
+        <h3>💳 Payment History</h3>
+        <% if (paymentHistory.length === 0) { %>
+            <p>No payment history yet.</p>
+        <% } else { %>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Amount</th>
+                        <th>Transaction ID</th>
+                        <th>Method</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% paymentHistory.forEach(payment => { %>
+                        <tr>
+                            <td><%= new Date(payment.paymentDate).toLocaleDateString() %></td>
+                            <td>₹<%= payment.amount %></td>
+                            <td><%= payment.transactionId || 'N/A' %></td>
+                            <td><%= payment.paymentMethod %></td>
+                            <td>
+                                <span class="status-<%= payment.status %>">
+                                    <%= payment.status.toUpperCase() %>
+                                </span>
+                            </td>
+                        </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        <% } %>
+
+        <a href="/student/dashboard" class="back-btn">Back to Dashboard</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Loans</title>
+    <link rel="stylesheet" href="/style.css">
+    <style>
+        .status-borrowed { color: orange; font-weight: bold; }
+        .status-returned { color: green; }
+        .status-overdue { color: red; font-weight: bold; }
+        .fine { color: red; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container" style="max-width: 1400px;">
+        <h1>All Book Loans</h1>
+        
+        <div style="margin-bottom: 20px;">
+            <a href="/loans/borrow" class="back-btn">Issue New Book</a>
+            <a href="/loans/overdue" class="back-btn" style="background: red;">View Overdue</a>
+            <a href="/dashboard" class="back-btn">Dashboard</a>
+        </div>
+
+        <% if (loans.length === 0) { %>
+            <p>No loans found. <a href="/loans/borrow">Issue first book</a></p>
+        <% } else { %>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Roll No</th>
+                        <th>Book</th>
+                        <th>ISBN</th>
+                        <th>Borrow Date</th>
+                        <th>Due Date</th>
+                        <th>Return Date</th>
+                        <th>Status</th>
+                        <th>Fine</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% loans.forEach(loan => { 
+                        // Double-check (already filtered in route)
+                        if (!loan.student || !loan.book) return;
+                    %>
+                        <tr>
+                            <td><%= loan.student.firstName %> <%= loan.student.lastName %></td>
+                            <td><%= loan.student.rollNumber %></td>
+                            <td><strong><%= loan.book.title %></strong><br><small><%= loan.book.author %></small></td>
+                            <td><%= loan.book.isbn %></td>
+                            <td><%= new Date(loan.borrowDate).toLocaleDateString() %></td>
+                            <td><%= new Date(loan.dueDate).toLocaleDateString() %></td>
+                            <td><%= loan.returnDate ? new Date(loan.returnDate).toLocaleDateString() : 'Not returned' %></td>
+                            <td class="status-<%= loan.status %>"><%= loan.status.toUpperCase() %></td>
+                            <td class="fine"><%= loan.fine > 0 ? '₹' + loan.fine : '-' %></td>
+                            <td>
+                                <% if (!loan.returnDate) { %>
+                                    <form action="/loans/return/<%= loan._id %>" method="POST" style="display:inline;">
+                                        <button type="submit" style="background:green;color:white;border:none;padding:8px 12px;cursor:pointer;border-radius:3px;">
+                                            Return
+                                        </button>
+                                    </form>
+                                <% } else { %>
+                                    <span style="color:green;">✓ Returned</span>
+                                <% } %>
+                            </td>
+                        </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        <% } %>
+    </div>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title><%= book.title %></title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container" style="max-width: 800px;">
+        <h1><%= book.title %></h1>
+        
+        <div class="section">
+            <h3>Book Information</h3>
+            <div class="detail"><strong>ISBN:</strong> <%= book.isbn %></div>
+            <div class="detail"><strong>Author:</strong> <%= book.author %></div>
+            <div class="detail"><strong>Category:</strong> <%= book.category %></div>
+            <div class="detail"><strong>Publisher:</strong> <%= book.publisher || 'N/A' %></div>
+            <div class="detail"><strong>Published Year:</strong> <%= book.publishedYear || 'N/A' %></div>
+            <div class="detail"><strong>Location:</strong> <%= book.location %></div>
+            <div class="detail"><strong>Total Copies:</strong> <%= book.totalCopies %></div>
+            <div class="detail"><strong>Available Copies:</strong> 
+                <span class="<%= book.availableCopies > 0 ? 'available' : 'unavailable' %>">
+                    <%= book.availableCopies %>
+                </span>
+            </div>
+            <% if (book.description) { %>
+                <div class="detail"><strong>Description:</strong> <%= book.description %></div>
+            <% } %>
+        </div>
+
+        <a href="/books/<%= book._id %>/edit" class="back-btn">Edit Book</a>
+        <a href="/books" class="back-btn">Back to Books</a>
+        
+        <% if (book.availableCopies > 0) { %>
+            <a href="/loans/borrow?bookId=<%= book._id %>" class="back-btn" style="background: green;">Borrow This Book</a>
+        <% } %>
+    </div>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!-- filepath: views/dashboard.ejs -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard - Library Management</title>
+    <link rel="stylesheet" href="/style.css">
+    <style>
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .stat-card h2 {
+            font-size: 36px;
+            margin: 10px 0;
+        }
+        .stat-card p {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .chart-section {
+            background: white;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container" style="max-width: 1400px;">
+        <h1>📊 Library Dashboard</h1>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <p>Total Students</p>
+                <h2><%= totalStudents %></h2>
+            </div>
+            <div class="stat-card">
+                <p>Total Books</p>
+                <h2><%= totalBooks %></h2>
+            </div>
+            <div class="stat-card">
+                <p>Available Books</p>
+                <h2><%= availableBooks %></h2>
+            </div>
+            <div class="stat-card">
+                <p>Active Loans</p>
+                <h2><%= activeLoans %></h2>
+            </div>
+            <div class="stat-card" style="background: linear-gradient(135deg, #f44336 0%, #e91e63 100%);">
+                <p>Overdue Books</p>
+                <h2><%= overdueLoans %></h2>
+            </div>
+            <div class="stat-card" style="background: linear-gradient(135deg, #4caf50 0%, #8bc34a 100%);">
+                <p>Total Fines Collected</p>
+                <h2>₹<%= totalFines %></h2>
+            </div>
+        </div>
+
+        <div class="chart-section">
+            <h3>📚 Most Popular Books</h3>
+            <% if (popularBooks.length === 0) { %>
+                <p style="color: #666;">No borrowing history yet. <a href="/loans/borrow">Issue first book</a></p>
+            <% } else { %>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Book Title</th>
+                            <th>Author</th>
+                            <th>Times Borrowed</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% popularBooks.forEach(item => { %>
+                            <tr>
+                                <td><%= item.bookInfo.title %></td>
+                                <td><%= item.bookInfo.author %></td>
+                                <td><strong><%= item.count %></strong></td>
+                            </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+            <% } %>
+        </div>
+        
+        <div class="chart-section">
+            <h3>🔄 Recent Activity</h3>
+            <% if (recentLoans.length === 0) { %>
+                <p style="color: #666;">No recent activity. <a href="/loans/borrow">Issue a book</a></p>
+            <% } else { %>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Book</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% recentLoans.forEach(loan => { %>
+                            <tr>
+                                <td><%= loan.student.firstName %> <%= loan.student.lastName %></td>
+                                <td><%= loan.book.title %></td>
+                                <td><%= new Date(loan.createdAt || loan.borrowDate).toLocaleDateString() %></td>
+                                <td><%= loan.status.toUpperCase() %></td>
+                            </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+            <% } %>
+        </div>
+
+        <a href="/books" class="back-btn">Manage Books</a>
+        <a href="/loans" class="back-btn">Manage Loans</a>
+        <a href="/students" class="back-btn">View Students</a>
+    </div>
+</body>
+</html>
