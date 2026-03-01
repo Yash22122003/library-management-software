@@ -2,7 +2,6 @@
 
 A full-stack web application for managing library operations with role-based authentication, book tracking, and automated fine calculation.
 
-![Dashboard Screenshot](screenshots/dashboard.png)
 
 ## 🎯 Features
 
